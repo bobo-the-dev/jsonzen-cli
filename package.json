@@ -1,0 +1,85 @@
+{
+  "name": "jsonzen",
+  "version": "1.0.0",
+  "description": "Privacy-first JSON toolbox in your terminal. Format, validate, diff, query, and convert JSON without leaving the shell.",
+  "license": "MIT",
+  "homepage": "https://github.com/bobo-the-dev/jsonzen-cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bobo-the-dev/jsonzen-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bobo-the-dev/jsonzen-cli/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "jsonzen": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,json,md,yml,yaml}\"",
+    "test": "vitest run",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "posttest:coverage": "node scripts/coverage-badge.mjs",
+    "coverage:badge": "node scripts/coverage-badge.mjs",
+    "validate": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test:coverage",
+    "prepublishOnly": "pnpm run validate"
+  },
+  "dependencies": {
+    "@jsonzen/core": "^1.0.0",
+    "commander": "^12.0.0",
+    "kleur": "^4.1.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@types/node": "^22.9.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "eslint": "^9.13.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsdoc": "^62.9.0",
+    "eslint-plugin-vitest": "^0.5.4",
+    "execa": "^9.5.0",
+    "prettier": "^3.3.3",
+    "tsup": "^8.3.0",
+    "tsx": "^4.22.0",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.12.0",
+    "vitest": "^2.1.0"
+  },
+  "keywords": [
+    "json",
+    "cli",
+    "format",
+    "validate",
+    "diff",
+    "minify",
+    "jsonpath",
+    "jmespath",
+    "jwt",
+    "yaml",
+    "csv",
+    "typescript",
+    "zod",
+    "pydantic",
+    "json-schema"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
