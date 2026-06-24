@@ -20,7 +20,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Confirm version match (manual trigger only)
         if: github.event_name == 'workflow_dispatch'
